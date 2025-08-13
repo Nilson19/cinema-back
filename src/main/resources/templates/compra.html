@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Confirmación de Compra</title>
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; margin:0; padding:20px;">
+<div style="max-width: auto; margin: auto; background: white; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); padding: 20px;">
+    <h2 style="color: #0d6efd; text-align: center;">
+        ¡Gracias por su compra, <span th:text="${nombre}"></span> <span th:text="${apellido}"></span>!
+    </h2>
+    <p style="text-align:center; font-size: 14px; color: #6c757d;">
+        Email: <span th:text="${email}"></span>
+    </p>
+
+    <h4 style="border-bottom: 2px solid #0d6efd; padding-bottom: 5px; margin-top: 30px;">Detalles de la compra</h4>
+
+    <!-- Imagen de la película (tomada de la primera entrada) -->
+    <div style="text-align:center; margin-bottom: 20px;" th:if="${!entradas.isEmpty()}">
+        <img th:src="${imagenUrl}"
+             th:alt="${entradas.get(0).pelicula.titulo}"
+             th:title="${entradas.get(0).pelicula.titulo}"
+             width="300"
+             height="450"
+             style="display:block; max-width:300px; border-radius: 8px; margin: 0 auto;"
+        />
+        <!-- Aquí debajo los datos centrados -->
+        <div style="margin-top: 10px; color: #333; font-weight: 600;">
+            <p th:text="${entradas.get(0).pelicula.titulo}" style="margin: 5px 0; font-size: 18px;"></p>
+            <p style="margin: 5px 0; font-size: 14px; color: #555;">
+                Duración: <span th:text="${entradas.get(0).pelicula.duracion}"></span> min
+            </p>
+            <p style="margin: 5px 0; font-size: 14px; color: #555;">
+                Género: <span th:text="${entradas.get(0).pelicula.genero}"></span>
+            </p>
+        </div>
+    </div>
+
+
+    <p style="font-size: 16px;">
+        <strong>Valor total:</strong> $<span th:text="${totalCompra}"></span>
+    </p>
+
+    <table role="presentation" style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+        <thead>
+        <tr style="background-color: #0d6efd; color: white;">
+            <th style="padding: 10px; text-align: left;">Silla</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="entrada : ${entradas}" style="border-bottom: 1px solid #dee2e6;">
+            <td style="padding: 10px;" th:text="${entrada.silla}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p style="margin-top: 30px; font-size: 14px; color: #6c757d; text-align: center;">
+        ¡Disfrute la función!
+    </p>
+</div>
+</body>
+</html>
